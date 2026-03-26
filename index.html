@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .container { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Weather App</h2>
+        <input type="text" id="cityInput" placeholder="Enter City...">
+        <button id="searchBtn">Search</button>
+        <div id="result" style="margin-top:20px;"></div>
+    </div>
+
+    <script src="config.js"></script>
+    
+    <script>
+        const btn = document.getElementById('searchBtn');
+        btn.addEventListener('click', async () => {
+            const city = document.getElementById('cityInput').value;
+            
+            // Check if CONFIG exists (it won't exist on GitHub)
+            if (typeof CONFIG === 'undefined') {
+                alert("Error: config.js is missing!");
+                return;
+            }
+
+            const url = `https://api.weatherapi.com/v1/current.json?key=${CONFIG.API_KEY}&q=${city}&aqi=yes`;
+            const res = await fetch(url);
+            const data = await res.json();
+            
+            document.getElementById('result').innerHTML = `
+                <h3>${data.location.name}</h3>
+                <p>Temp: ${data.current.temp_c}°C</p>
+            `;
+        });
+    </script>
+</body>
+</html>
